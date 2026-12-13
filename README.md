@@ -46,3 +46,6 @@ Windows 10/11。PowerShell 5.1+。复用现有安装不需要另外装 Python；
 
 ## 完整离线发行包
 本版另提供 ChatArchive-Toolkit-Full.zip，内置原始 v1.4.0 离线底座；解压后 Install.cmd 可完成校验和独立安装。详见 OFFLINE.md。源码 ZIP 不含大体积载荷。已安装旧版或当前原生服务不应覆盖。新版 MCP 的 stdio 模板可与旧版并存；Python 依赖安装可能需联网，首次账号正常授权由用户完成。
+
+## 下载完整离线包
+完整安装包以 Git LFS 文件保存，下载与 SHA256 验证步骤见 [DOWNLOAD.md](DOWNLOAD.md)。源码 ZIP 仍可直接下载。
