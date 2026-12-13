@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "ports": {
+    "chatarchive": 8988,
+    "qce": 40653,
+    "weport": 5032,
+    "wac": 9330,
+    "legacy_dashboard": 43872
+  },
+  "components": [
+    {
+      "name": "ChatArchive",
+      "kind": "local_adapter",
+      "required_for": "unified MCP"
+    },
+    {
+      "name": "QQ Chat Exporter",
+      "kind": "upstream",
+      "version_baseline": "6.4.3"
+    },
+    {
+      "name": "NapCatQQ",
+      "kind": "upstream",
+      "version_baseline": "4.18.42"
+    },
+    {
+      "name": "Weport",
+      "kind": "upstream",
+      "version_baseline": "1.3.0"
+    },
+    {
+      "name": "WeFlow CLI",
+      "kind": "upstream",
+      "version_baseline": "5.0.1"
+    },
+    {
+      "name": "ChatArchive Offline",
+      "kind": "legacy",
+      "version_baseline": "1.4.0"
+    }
+  ]
+}
