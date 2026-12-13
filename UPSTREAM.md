@@ -1,16 +1,17 @@
-# 上游依赖与复用
+# 上游项目与版本
 
-以下版本来自既有 v1.4.0 物料清单，不声称是最新。安装前查上游 Releases 和兼容说明，核对签名/校验和，不自动下载不明来源二进制。许可文件保留在旧包；本仓库仅引用原项目，不重复分发其安装器。
+优先选择与当前 QQ、微信客户端兼容的版本。下表列出完整离线底座的物料版本，以及独立工具的官方获取入口。
 
-| 组件 | 原包记录版本 | 来源 |
+| 组件 | 离线底座版本 | 官方来源 |
 |---|---|---|
 | QQ Chat Exporter (QCE) | 6.4.3 | https://github.com/shuakami/qq-chat-exporter |
-| NapCatQQ | 4.18.42（原 QCE 所带） | https://github.com/NapNeko/NapCatQQ |
+| NapCatQQ | 4.18.42（QCE 所带） | https://github.com/NapNeko/NapCatQQ |
 | Weport | 1.3.0 | https://github.com/Panther114/Weport |
 | WeFlow CLI | 5.0.1 | https://github.com/334456777/WeFlow |
+| NapCatQQ Desktop | 独立获取 | https://github.com/NapNeko/NapCatQQ-Desktop/releases |
 
-QCE/NapCat 为非官方接口；遵守平台规则，使用自己的已授权账号，不批量抓取，不自动登录或绕过访问控制。请遵循上游正常安装指引；不提供提取密钥的流程。Weport/WeFlow 使用本机已授权的数据源，正常配置后再调用。不同微信版本、配置、历史同步状态影响实际可用性。
+完整包保留原始离线载荷和第三方许可；NapCatQQ Desktop 从上游独立安装。按各项目的正常安装、登录及授权流程配置，完成后运行 Scan.cmd 和 Doctor.cmd。
 
-| NapCatQQ Desktop | 本机缓存 3.5.19（仅本地记录，未比对官方哈希） | https://github.com/NapNeko/NapCatQQ-Desktop/releases |
+## 许可证
 
-Desktop 官方站点：https://napneko.github.io/NapCatQQ-Desktop/ ，GPL-3.0；从上游获取，不复制运行目录。旧离线载荷已按原有清单校验，完整 ZIP 为原包与新工具箱的组合。
+原始第三方许可证与来源说明见 legacy/licenses/。QQ Chat Exporter 使用 GPL，NapCatQQ 使用有限再分发许可（含非商业限制），Weport 使用 CC BY-NC-SA 4.0，WeFlow CLI 的随包许可为 Unlicense。各组件以原许可文本为准，相关源码由上游项目提供。

@@ -1,51 +1,119 @@
 # ChatArchive Toolkit
 
-面向 Windows 本机、已授权 QQ / 微信账号的 Agent-first 工具箱。新旧读取方式并存；优先复用已正常运行的工具，不覆盖原环境。
+**让 AI Agent 读懂你的 QQ 与微信聊天记录。**
 
-## 把这个 README 交给 Agent
+一套面向 Windows 的本地聊天归档与 Agent 接入工具箱，将 QQ Chat Exporter、NapCat、Weport、WeFlow CLI 和 ChatArchive MCP 整合为一条清晰的配置路径。无论你是想搭建个人知识库、整理群消息、提取待办，还是让自己的 AI 助手接入聊天历史，都可以从这里开始。
 
-> 请完整阅读本仓库 README 和 AGENTS.md。先运行 Scan.cmd（或执行 PowerShell 脚本 -Action Scan），仅盘点安装路径、版本、运行端口、MCP 能力；不要读取或上传聊天正文、账号、密钥。根据实际发现选择复用或从官方上游安装，执行 Configure.cmd 生成本地接入模板，按 AGENTS.md 验收。已有正常服务不得重启。没有用户授权就不要开启读取，不自动登录，不修改原客户端、清理归档或绕过授权。最后报告实际可用的 QQ / 微信实时、离线、媒体、MCP 能力与缺口。
+[完整安装包](https://github.com/lite-milkfrog/chatarchive-toolkit/blob/main/ChatArchive-Toolkit-Full.zip) · [轻量工具包](https://github.com/lite-milkfrog/chatarchive-toolkit/blob/main/ChatArchive-Toolkit.zip) · [Agent 配置指南](AGENTS.md) · [安装说明](OFFLINE.md)
 
-## 使用
+## 能做什么
 
-Windows 10/11。PowerShell 5.1+。复用现有安装不需要另外装 Python；可移植 MCP 需要 Python 3.10+。
-1. 双击 Scan.cmd：扫描常见应用目录和已安装组件，只读。
-2. 双击 Configure.cmd：将已发现的路径和非敏感 MCP 模板写入 runtime（本地、不纳入 Git），不会改 WAC/Codex/Claude 原配置。
-3. 双击 Start.cmd：选择已有 ChatArchive MCP、QQ QCE、Weport、WeFlow CLI、微信/QQ 离线归档或旧版统一工作台。只有选择具体入口才启动；已在线服务不重启。
-4. 双击 Doctor.cmd：复查组件、监听端口、依赖。端口在线不代表真实可读；按 AGENTS.md 进行有界验收。
-5. 新电脑缺组件：按 UPSTREAM.md 从官方项目安装，完成正常本机授权后重新扫描；如缺 ChatArchive 自研适配器，运行 InstallAdapter.cmd 建立独立 venv，再在 Start 菜单选择 Portable MCP。不要把当前机器账号或授权文件移植过去。
+| 能力 | QQ | 微信 |
+| --- | --- | --- |
+| 读取最近消息 | QCE / NapCat | WeFlow CLI / Weport MCP |
+| 查看会话、联系人与群聊 | ChatArchive MCP | Weport / ChatArchive MCP |
+| 查询已归档历史与关键词 | ChatArchive MCP | ChatArchive MCP / Weport 索引 |
+| 导出与本地浏览 | QCE / HTML 工作台 | Weport / HTML 工作台 |
+| 查看已归档图片与附件 | ChatArchive MCP | ChatArchive MCP |
+| 接入支持 MCP 的 AI Agent | HTTP / stdio | HTTP / stdio |
 
-也可使用命令：
-    powershell -NoProfile -File .\ChatArchive-Toolkit.ps1 -Action Scan
-    powershell -NoProfile -File .\ChatArchive-Toolkit.ps1 -Action Configure -Root "E:\Apps\ChatArchive"
-    powershell -NoProfile -File .\ChatArchive-Toolkit.ps1 -Action Doctor
+想象一下：你可以让 Agent 汇总指定群聊的新通知、从聊天记录提取任务、查找过去讨论过的问题，或者将值得保留的内容整理到自己的知识库。聊天内容来自你在本机已授权的数据源。
 
-## 能力清单
+## 快速开始
 
-| 功能 | 提供者 | 用途 |
-|---|---|---|
-| QQ 最近消息 | NewNapCat + QQ Chat Exporter (QCE) + ChatArchive MCP | 指定会话的实时本机消息 |
-| QQ 导出 | QCE 图形页 | 用户选择会话、时间、导出 JSON |
-| QQ 离线查询 | ChatArchive 离线 HTML / MCP | 已导出的历史、搜索、附件 |
-| 微信实时读取 | WeFlow CLI + ChatArchive MCP | 指定已授权 profile / 会话 |
-| 微信 GUI、导出 | Weport | 已授权本机数据查看、导出 |
-| 微信原生 MCP | Weport MCP | 会话、消息、搜索、群聊和统计；索引可能陈旧 |
-| 微信离线查询 | ChatArchive 离线 HTML / MCP | 已导出历史、图片、语音、视频（覆盖不保证） |
-| 旧统一管理台 | ChatArchive Offline v1.4.0 | 本地工作台、导入、索引、Agent 配置 |
-| 远程 Agent | WAC / 本机支持 MCP 的客户端 | 经用户授权的 MCP 转发；不将端口直接暴露公网 |
+Windows 10 / 11，PowerShell 5.1+。已有组件可以直接复用；新版 Python MCP 适配器需要 Python 3.10+。
 
-原生 MCP 默认本机端口：ChatArchive 8988，QCE 40653，Weport 5032（以应用实际设置为准），WAC 9330，旧工作台 43872。具体来源与回退规则见 AGENTS.md。
+### 方式 A：新电脑，完整安装
 
-## 打包边界
+1. 下载 [ChatArchive-Toolkit-Full.zip](https://github.com/lite-milkfrog/chatarchive-toolkit/blob/main/ChatArchive-Toolkit-Full.zip)，在文件页选择下载原文件（328 MB）。
+2. 解压到一个独立目录，运行 `Install.cmd`，安装器会校验离线载荷并配置图形工作台。
+3. 运行 `Scan.cmd` 和 `Configure.cmd`，生成环境清单与 MCP 配置模板。
+4. 通过工作台或 `Start.cmd` 启动所需工具，完成 QQ / 微信账号正常登录与授权。
+5. 如需新版实时适配器，运行 `InstallAdapter.cmd`，随后再次运行 `Configure.cmd`。
 
-本仓库包含启动、扫描、配置、验收、可移植 ChatArchive MCP 源码、依赖清单和第三方来源/许可证。第三方大型安装器保留在单独 Full 发行包的原始离线底座中；不在 Git 源码树重复发布。原 v1.4.0 离线 ZIP 仍保留在原位置，并进入单独的 Full 发行包；源码 ZIP 不包含该大载荷。原始聊天数据库、聊天导出、令牌、密钥、登录态、个人账号 ID 和机器专属配置一律不进入 Git。现有安装不做删除、覆盖或升级。
+完整包内置旧版离线底座、QQ 导出工具、Weport、WeFlow CLI、图形工作台及打包 MCP。新版 Python 依赖可按需安装。详细步骤见 [OFFLINE.md](OFFLINE.md)。
 
-本次实测范围：当前 Windows 环境扫描、配置生成、端口诊断、源码编译；已在独立空目录验证旧离线底座安装、打包 MCP 检查和合成归档读取；新机的首次账号授权与真实消息验收仍需用户完成。
+### 方式 B：已有 QQ / 微信读取工具，快速接入
 
-补充：NapCatQQ Desktop 是另一套独立安装/运行实例；扫描同时列出它与 NewNapCat/QCE。Weport 也可能存在多个安装位置，扫描优先当前运行实例（显式 -WeportRoot 优先），并保留其他已发现路径。不要任意退出、合并或重复启动不同 QQ 实例。Doctor 如果报告 0.0.0.0 监听，需核查本机防火墙和访问控制；不得直接开放公网。
+下载 [轻量工具包](https://github.com/lite-milkfrog/chatarchive-toolkit/blob/main/ChatArchive-Toolkit.zip) 或克隆仓库：
 
-## 完整离线发行包
-本版另提供 ChatArchive-Toolkit-Full.zip，内置原始 v1.4.0 离线底座；解压后 Install.cmd 可完成校验和独立安装。详见 OFFLINE.md。源码 ZIP 不含大体积载荷。已安装旧版或当前原生服务不应覆盖。新版 MCP 的 stdio 模板可与旧版并存；Python 依赖安装可能需联网，首次账号正常授权由用户完成。
+```powershell
+git clone https://github.com/lite-milkfrog/chatarchive-toolkit.git
+cd chatarchive-toolkit
+.\Scan.cmd
+.\Configure.cmd
+.\Doctor.cmd
+```
 
-## 下载完整离线包
-完整安装包以 Git LFS 文件保存，下载与 SHA256 验证步骤见 [DOWNLOAD.md](DOWNLOAD.md)。源码 ZIP 仍可直接下载。
+扫描器会识别常见安装目录、运行实例及 MCP 端口，优先复用已有环境。生成的配置模板在 `runtime/mcp-config.example.json`，按客户端格式合并到 WAC、Codex、Claude Desktop 或其他 MCP 客户端，再重新加载工具。
+
+## 直接交给 Agent
+
+复制下面这段话，把本仓库地址一起发给拥有本地终端、文件或桌面操作能力的 Agent。它可以从扫描环境开始，主动完成配置，而不是只给你一份教程。
+
+```text
+请接管 ChatArchive Toolkit 的本机部署与验收。
+
+仓库：https://github.com/lite-milkfrog/chatarchive-toolkit
+目标：让当前电脑的 AI Agent 具备 QQ、微信实时读取与离线归档查询能力。
+
+1. 阅读 README.md、AGENTS.md、OFFLINE.md 和 UPSTREAM.md。
+2. 运行 Scan.cmd，检查已有 QQ / 微信读取组件、安装路径、运行服务、
+   MCP 客户端及可复用能力。
+3. 优先复用现有环境；缺少组件时从上游获取兼容版本，或使用完整离线包安装。
+   需要账号登录或授权时，引导我在本机完成对应操作。
+4. 运行 Configure.cmd，按当前 Agent 客户端的实际格式合并所需 MCP
+   配置，重新加载并确认 chatarchive / weport 工具可枚举。
+5. 检查连接、授权和会话索引。请我指定测试会话，分别验证 QQ、微信
+   实时读取与离线查询；可选验证已归档附件。
+6. 遇到失败，定位依赖、路径、端口、授权或数据索引问题，修复后复测。
+7. 最后汇总已接入工具、可用能力、启动方式、实际验收结果与剩余事项。
+
+以 AGENTS.md 为执行协议，配置过程中保留当前正常运行的环境，
+聊天数据及授权凭据留在本机。
+```
+
+Agent 的执行路径：**发现环境 → 选择组件 → 安装或复用 → 注册 MCP → 实际读取验证 → 交付启动方式。**
+
+## 工具架构
+
+```mermaid
+flowchart TD
+    A[AI Agent / MCP Client] --> B[ChatArchive MCP]
+    A --> C[Weport MCP]
+    B --> D[QQ Chat Exporter + NapCat]
+    B --> E[WeFlow CLI]
+    B --> F[Local Archives]
+    C --> G[Weport]
+    D --> H[QQ]
+    E --> I[WeChat]
+    G --> I
+```
+
+| 入口 | 用途 |
+| --- | --- |
+| `Install.cmd` | 安装完整离线底座，或在轻量包中生成配置 |
+| `Scan.cmd` | 发现组件、路径、服务与端口 |
+| `Configure.cmd` | 生成 MCP 接入模板 |
+| `Start.cmd` | 统一启动菜单，按需打开读取组件 |
+| `Doctor.cmd` | 检查运行状态与故障线索 |
+| `InstallAdapter.cmd` | 安装新版 Python MCP 适配器 |
+| `legacy/` | 原离线工作台、安装脚本及 MCP 源码 |
+| `scripts/` | QQ / 微信本地归档索引与浏览器页面生成器 |
+
+## 验收与文档
+
+当前开发环境已验证 QQ 和微信的实时读取、离线读取，以及 Weport MCP、WeFlow CLI；独立空目录安装通过，4 项合成测试通过。不同电脑的客户端版本与首次账号授权仍需本机验收。
+
+- [AGENTS.md](AGENTS.md)：Agent 执行协议、接入和故障排查
+- [DOWNLOAD.md](DOWNLOAD.md)：完整包的 Git LFS 下载与 SHA256 校验
+- [OFFLINE.md](OFFLINE.md)：完整离线底座安装流程
+- [PORTABLE-MCP.md](PORTABLE-MCP.md)：新版适配器配置
+- [UPSTREAM.md](UPSTREAM.md)：上游项目、版本与来源
+- [FINAL-VALIDATION.md](FINAL-VALIDATION.md)：实际测试与交付记录
+
+## 上游项目
+
+感谢 [QQ Chat Exporter](https://github.com/shuakami/qq-chat-exporter)、[NapCatQQ](https://github.com/NapNeko/NapCatQQ)、[Weport](https://github.com/Panther114/Weport)、[WeFlow](https://github.com/334456777/WeFlow) 和 [NapCatQQ Desktop](https://github.com/NapNeko/NapCatQQ-Desktop) 的开发者。
+
+第三方组件遵循各自许可证，详见 `legacy/licenses/` 与 [UPSTREAM.md](UPSTREAM.md)。包含非商业使用限制的组件按相应条款使用。项目面向个人本机数据管理与 Agent 接入。
