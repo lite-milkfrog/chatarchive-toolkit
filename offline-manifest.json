@@ -1,0 +1,9 @@
+{
+  "file": "ChatArchive-Offline-Windows-v1.4.0.zip",
+  "bytes": 328297288,
+  "sha256": "e94de5f707218dbe245b9903017fa53f5812f09747114fffc4c512f04d3fd23c",
+  "entries": 287,
+  "verified_manifest_entries": 286,
+  "payload_version": "1.4.0",
+  "scope": "Original unmodified offline base; no user archives or live runtime configuration copied. Upstream license restrictions apply; personal/noncommercial use."
+}

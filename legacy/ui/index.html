@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>ChatArchive — 本地聊天归档工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='15' y='7' width='41' height='43' rx='9' fill='%2314243D' stroke='%235AA0FF' stroke-width='4'/%3E%3Crect x='6' y='17' width='41' height='40' rx='9' fill='%232563EB' stroke='%23A4CBFF' stroke-width='4'/%3E%3C/svg%3E" />
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./black.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <svg class="glyph-source" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="ico-message" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V7a2 2 0 0 1 1-2z"/></symbol>
+    <symbol id="ico-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 10v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9M10 14h4"/></symbol>
+    <symbol id="ico-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 4 3-4 3m6 0h4"/></symbol>
+    <symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ico-external" viewBox="0 0 24 24"><path d="M13 4h7v7M11 13 20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-3 7m3 1v-6h-6"/></symbol>
+    <symbol id="ico-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 0v5h5M8 13h8M8 17h8"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="ico-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11H3z"/></symbol>
+    <symbol id="ico-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2m9.6 9.6L19 19M19 5l-2.2 2.2m-9.6 9.6L5 19"/></symbol>
+    <symbol id="ico-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  </svg>
+  <div class="app-layout">
+    <aside class="rail" aria-label="主导航">
+      <div class="identity">
+        <span class="product-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+        <div><strong>ChatArchive</strong><small>LOCAL DATA WORKSPACE</small></div>
+      </div>
+      <p class="rail-label">WORKSPACE</p>
+      <nav class="rail-nav" aria-label="功能页面">
+        <button class="nav-item is-active" data-view="overview" aria-current="page"><svg><use href="#ico-grid"/></svg><span>工作台概览</span></button>
+        <button class="nav-item" data-view="qq"><svg><use href="#ico-message"/></svg><span>导出 QQ</span></button>
+        <button class="nav-item" data-view="wechat"><svg><use href="#ico-archive"/></svg><span>导出微信</span></button>
+        <button class="nav-item" data-view="agent"><svg><use href="#ico-terminal"/></svg><span>Agent 接入</span></button>
+      </nav>
+      <div class="rail-footer">
+        <div class="rail-rail-note">DATA STAYS LOCAL</div>
+        <p>QQ · 微信 · Agent<br>统一归档管理</p>
+        <span class="version">OFFLINE EDITION</span>
+      </div>
+    </aside>
+    <div class="surface">
+      <header class="topbar">
+        <div class="topbar-crumb"><span class="tiny-square"></span><span>本地工作台</span><span class="slash">/</span><span id="crumb-page">概览</span></div>
+        <div class="topbar-actions">
+          <span class="preview-indicator"><span class="tiny-ring"></span>正在检测</span>
+          <button class="theme-switch" id="theme-toggle" type="button" aria-label="切换明暗模式" title="切换明暗模式"><span id="theme-icon">☼</span><span id="theme-label">浅色</span></button>
+          <button class="icon-btn" data-info="about" title="使用说明" aria-label="使用说明"><svg><use href="#ico-info"/></svg></button>
+        </div>
+      </header>
+      <div class="workspace">
+        <main id="page-overview" class="page">
+          <div class="eyebrow"><span class="mini-line"></span> OVERVIEW <span class="inline-dot"></span> CHATARCHIVE</div>
+          <div class="page-intro"><h1>归档工作台<span class="heading-period">.</span></h1><p>从客户端导出聊天记录，整理本地归档，再交给 Agent 查询。</p></div>
+          <div class="overview-hero">
+            <div class="hero-primary">
+              <div class="section-index">01 / 下一步</div>
+              <h2>开始你的第一次归档</h2>
+              <p>选择 QQ 或微信，开始整理聊天记录。</p>
+              <div class="hero-actions"><button class="btn-primary" data-jump="qq"><span>开始导出 QQ</span><svg><use href="#ico-arrow"/></svg></button><button class="btn-quiet" data-jump="wechat">使用微信导出器 <svg><use href="#ico-chevron"/></svg></button></div>
+              <div class="hero-ruler"><span>CONNECT</span><span>EXPORT</span><span>ARCHIVE</span><span>QUERY</span></div>
+            </div>
+            <div class="hero-side">
+              <span class="aside-kicker">LOCAL FIRST / 001</span>
+              <div class="hero-side-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p>一个入口，<br><strong>管理两种聊天归档。</strong></p>
+              <span class="hero-side-foot">QQ · WECHAT · MCP</span>
+            </div>
+          </div>
+          <div class="section-heading"><div><span class="section-index">02 / 运行概览</span><h2>本机状态</h2></div><button class="text-button" data-demo="status"><svg><use href="#ico-refresh"/></svg> 刷新状态</button></div>
+          <div class="status-board">
+            <div class="status-cell"><div class="status-top"><svg><use href="#ico-message"/></svg><span>QQ / QCE</span></div><div class="status-main"><strong>检查中</strong><span class="tag-outline">读取中</span></div><p>正在检查 QCE 服务</p></div>
+            <div class="status-cell"><div class="status-top"><svg><use href="#ico-archive"/></svg><span>微信导出器</span></div><div class="status-main"><strong>检查中</strong><span class="tag-outline">读取中</span></div><p>正在检查本机导出工具</p></div>
+            <div class="status-cell"><div class="status-top"><svg><use href="#ico-terminal"/></svg><span>本机 MCP</span></div><div class="status-main"><strong>检查中</strong><span class="tag-outline">读取中</span></div><p>正在检查本机 MCP</p></div>
+          </div>
+          <div class="overview-bottom">
+            <section class="sheet">
+              <div class="sheet-header"><div><div class="section-index">03 / 数据覆盖</div><h2>归档概览</h2></div><button class="icon-btn subtle" data-info="data" aria-label="归档数据说明"><svg><use href="#ico-info"/></svg></button></div>
+              <div class="data-grid"><div><span>QQ 群聊索引</span><strong>—</strong><small>尚未读取本地数据</small></div><div><span>微信归档会话</span><strong>—</strong><small>尚未读取本地数据</small></div></div>
+              <div class="sheet-footer">本机已归档的会话数量 <button data-jump="agent">接入 Agent <svg><use href="#ico-chevron"/></svg></button></div>
+            </section>
+            <section class="sheet next-sheet">
+              <div class="section-index">04 / 快速开始</div><h2>推荐流程</h2>
+              <ol class="process-list"><li><span class="process-no">01</span><div><strong>连接客户端</strong><p>检查已登录的 QQ / 微信</p></div></li><li><span class="process-no">02</span><div><strong>导出与导入</strong><p>由导出器生成本地归档</p></div></li><li><span class="process-no">03</span><div><strong>接入你的 Agent</strong><p>生成 MCP 配置并验证读取</p></div></li></ol>
+            </section>
+          </div>
+        </main>
+        <main id="page-qq" class="page" hidden>
+          <div class="eyebrow"><span class="mini-line"></span> QQ / EXPORT</div>
+          <div class="page-intro"><h1>导出 QQ<span class="heading-period">.</span></h1><p>连接 QCE，选择会话并归档。</p></div>
+          <div class="module-head"><div><span class="module-number">01</span><h2>连接与导出</h2></div><button class="icon-btn subtle" data-info="qq" aria-label="QQ 操作说明"><svg><use href="#ico-info"/></svg></button></div>
+          <div class="task-table"><div class="task-row"><span class="row-no">01</span><div><strong>检查 QCE 状态</strong><p>查看本地服务状态</p></div><span class="state-text">检测中</span><button class="btn-minor" data-demo="status">刷新状态</button></div><div class="task-row"><span class="row-no">02</span><div><strong>配置 QQ 桥接</strong><p>首次连接 QQ 时使用</p></div><span class="state-text">按需配置</span><button class="btn-minor" data-demo="qq-bridge">开始配置</button></div><div class="task-row"><span class="row-no">03</span><div><strong>打开 QCE</strong><p>选择会话并导出聊天记录</p></div><span class="state-text">检测中</span><button class="btn-minor" data-demo="qce">打开 QCE</button></div><div class="task-row"><span class="row-no">04</span><div><strong>同步群聊索引</strong><p>更新群聊与联系人列表</p></div><span class="state-text">待操作</span><button class="btn-minor" data-demo="sync">同步索引</button></div></div>
+          <div class="module-head lower"><div><span class="module-number">02</span><h2>导入本地归档</h2></div></div>
+          <section class="import-section"><div><svg><use href="#ico-folder"/></svg><strong>导入 QCE JSON</strong><p>选择已导出的文件夹</p></div><button class="btn-primary" data-demo="import-qq">选择文件夹 <svg><use href="#ico-arrow"/></svg></button></section>
+        </main>
+        <main id="page-wechat" class="page" hidden>
+          <div class="eyebrow"><span class="mini-line"></span> WECHAT / EXPORT</div>
+          <div class="page-intro"><h1>导出微信<span class="heading-period">.</span></h1><p>选择导出工具，将聊天记录导入本地归档。</p></div>
+          <div class="two-tools"><section class="tool-tile"><div class="tile-top"><svg><use href="#ico-archive"/></svg><span>图形界面</span></div><h2>Weport</h2><p>适合首次导出，跟随工具引导完成选择与授权。</p><button class="btn-outline" data-demo="weport">打开 Weport <svg><use href="#ico-external"/></svg></button></section><section class="tool-tile"><div class="tile-top"><svg><use href="#ico-terminal"/></svg><span>命令行</span></div><h2>WeFlow CLI</h2><p>适合熟悉脚本的用户，支持由 Agent 辅助操作。</p><button class="btn-outline" data-demo="weflow">打开 WeFlow <svg><use href="#ico-external"/></svg></button></section></div>
+          <div class="module-head lower"><div><span class="module-number">02</span><h2>导入导出结果</h2></div><button class="icon-btn subtle" data-info="wechat" aria-label="微信导入说明"><svg><use href="#ico-info"/></svg></button></div>
+          <section class="import-section"><div><svg><use href="#ico-file"/></svg><strong>导入微信 JSON</strong><p>选择已导出的文件夹</p></div><button class="btn-primary" data-demo="import-wx">选择文件夹 <svg><use href="#ico-arrow"/></svg></button></section>
+        </main>
+        <main id="page-agent" class="page" hidden>
+          <div class="eyebrow"><span class="mini-line"></span> AGENT / MCP</div>
+          <div class="page-intro"><h1>Agent 接入<span class="heading-period">.</span></h1><p>生成一段提示词，复制给你的 Agent 完成接入。</p></div>
+          <div class="agent-hero"><div><span class="section-index">MODEL CONTEXT PROTOCOL</span><h2>一键生成接入提示词</h2><p>自动生成 MCP 配置和 Agent 操作说明。</p><button class="btn-primary" data-demo="config">生成接入提示词 <svg><use href="#ico-arrow"/></svg></button></div><div class="agent-mini-diagram" aria-hidden="true"><span>LOCAL ARCHIVE</span><i></i><span>CHATARCHIVE MCP</span><i></i><span>YOUR AGENT</span></div></div>
+          <section id="agent-prompt-panel" class="prompt-panel" hidden aria-labelledby="prompt-heading">
+            <div class="prompt-heading"><div><span class="section-index">READY TO COPY</span><h2 id="prompt-heading">发送给 Agent</h2></div><button type="button" class="btn-primary" id="copy-agent-prompt"><svg><use href="#ico-copy"/></svg> 复制提示词</button></div>
+            <textarea id="agent-prompt-text" aria-label="Agent 接入提示词" readonly spellcheck="false"></textarea>
+            <p>配置文件和提示词已保存至本机 agent 文件夹。</p>
+          </section>
+          <div class="module-head lower"><div><span class="module-number">02</span><h2>连接方式</h2></div><button class="icon-btn subtle" data-info="agent" aria-label="Agent 接入说明"><svg><use href="#ico-info"/></svg></button></div>
+          <div class="config-options"><div class="config-item"><div><strong>stdio · 推荐</strong><p>本地桌面 Agent</p></div><code>bin/ChatArchive-MCP.exe --stdio</code></div><div class="config-item"><div><strong>HTTP</strong><p>本机 HTTP MCP</p></div><code>http://127.0.0.1:8988/mcp</code></div></div>
+          <div class="tool-footnote"><svg><use href="#ico-info"/></svg>支持会话列表、消息检索、附件查询。</div>
+        </main>
+      </div>
+      <footer class="status-footer"><span><i class="footer-dot"></i> LOCAL WORKSPACE</span><span>CHATARCHIVE / BLUE WORKBENCH</span><span>LOCAL EDITION</span></footer>
+    </div>
+  </div>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><button class="dialog-close icon-btn" id="help-close" aria-label="关闭说明">×</button><div class="section-index">REFERENCE / DETAILS</div><h2 id="help-title">说明</h2><p id="help-copy"></p><button class="btn-primary dialog-button" id="help-done">知道了</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

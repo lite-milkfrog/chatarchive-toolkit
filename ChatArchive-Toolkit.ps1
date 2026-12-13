@@ -27,6 +27,7 @@ $old=First-Existing $legacy
 $wp=@($WeportRoot)
 $runningWeport=@(Get-Process -Name Weport,WeFlow -ErrorAction SilentlyContinue | ForEach-Object {if($_.Path){Split-Path $_.Path}} | Select-Object -Unique)
 $wp+=$runningWeport
+if($old){$wp+=Join-Path $old 'vendor\wechat\Weport'}
 if($homePath){$wp+=Join-Path $homePath 'WeChat\Weport'}
 foreach($d in $driveRoots){$wp+=Join-Path $d 'Apps\Weport';$wp+=Join-Path $d 'AppsChatArchiveWeChatWeport'}
 if($env:LOCALAPPDATA){$wp+=Join-Path $env:LOCALAPPDATA 'Programs\Weport'}
@@ -56,6 +57,7 @@ $entries=[ordered]@{
  weflow_cli=$cli
  legacy_dashboard=Find-Child $old 'ChatArchive.cmd'
  legacy_installer=Find-Child $old 'Install-ChatArchive.cmd'
+ legacy_mcp=Find-Child $old 'bin\ChatArchive-MCP.exe'
  portable_python=Find-Child $Here '.venv\Scripts\python.exe'
 }
 $report=[ordered]@{schema=1;root=$homePath;legacy_root=$old;weport_root=$wpHome;weport_installations=$weportInstalls;napcat_desktop_installations=$napcatDesktop;entries=$entries;ports=$ports;warning='Ports are not evidence of account authorization or current message availability.'}
@@ -68,6 +70,10 @@ switch($Action){
   $runtime=Join-Path $Here 'runtime';New-Item -ItemType Directory -Path $runtime -Force|Out-Null
   $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $runtime 'scan.json') -Encoding UTF8
   $m=[ordered]@{chatarchive=[ordered]@{type='http';url='http://127.0.0.1:8988/mcp'}}
+  if($entries.portable_python -and ($homePath -or $old)){
+   $dataRoot=if($homePath){$homePath}else{$old}
+   $m.chatarchive_portable=[ordered]@{command=$entries.portable_python;args=@((Join-Path $Here 'server.py'),'--stdio');env=@{CHATARCHIVE_HOME=$dataRoot;CHATARCHIVE_WEFLOW_EXE=$cli}}
+  }elseif($entries.legacy_mcp){$m.chatarchive_offline=[ordered]@{command=$entries.legacy_mcp;args=@('--stdio');env=@{CHATARCHIVE_HOME=$old}}}
   if($entries.weport_bridge){$m.weport=[ordered]@{command='node';args=@($entries.weport_bridge,'--port','5032','--token','REPLACE_LOCALLY_WITH_APP_AUTHORIZED_TOKEN')}}
   @{mcpServers=$m}|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $runtime 'mcp-config.example.json') -Encoding UTF8
   Write-Host 'Generated runtime templates only. Merge selectively; no actual client config changed.';Show-Report;break
@@ -95,8 +101,8 @@ switch($Action){
    '8' {
     if(Test-Port 8988){Write-Host 'Port 8988 already in use; refusing duplicate instance.';break}
     if(-not $entries.portable_python){throw 'Run InstallAdapter.cmd first'}
-    if(-not $homePath){throw 'Select an existing ChatArchive data/application root using -Root or CHATARCHIVE_HOME.'}
-    $env:CHATARCHIVE_HOME=$homePath
+    if(-not ($homePath -or $old)){throw 'Install the offline base or select an existing root.'}
+    $env:CHATARCHIVE_HOME=if($homePath){$homePath}else{$old}
     if($cli){$env:CHATARCHIVE_WEFLOW_EXE=$cli}
     Start-Process -FilePath $entries.portable_python -ArgumentList ('"'+(Join-Path $Here 'server.py')+'"') -WorkingDirectory $Here
    }

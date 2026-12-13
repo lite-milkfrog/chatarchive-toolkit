@@ -1,0 +1,134 @@
+/* ChatArchive themes: pure black / pure white, blue details, no gray canvas. */
+:root {
+  --ui-bg:#000000;
+  --ui-fg:#FFFFFF;
+  --ui-meta:#A3C8FF;
+  --ui-border:#15345B;
+  --ui-accent:#347FFF;
+}
+.theme-switch{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;min-width:98px;padding:0 12px;border:1px solid var(--ui-border);
+  border-radius:5px;background:var(--ui-bg);color:var(--ui-fg);font-weight:600;
+}
+.theme-switch:hover{border-color:var(--ui-accent)}
+#theme-icon{color:var(--ui-accent);font-size:20px;line-height:1}
+.prompt-panel{
+  margin-top:20px;padding:25px;border:1px solid var(--ui-border);
+  border-radius:5px;background:var(--ui-bg);color:var(--ui-fg)
+}
+.prompt-panel[hidden]{display:none}
+.prompt-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.prompt-heading h2{font-size:20px;margin:8px 0;color:var(--ui-fg)}
+.prompt-heading .btn-primary{gap:10px}
+.prompt-panel textarea{
+  display:block;width:100%;min-height:280px;margin-top:17px;padding:18px;
+  resize:vertical;border:1px solid var(--ui-border);border-radius:5px;
+  background:var(--ui-bg);color:var(--ui-fg);
+  font:13px/1.7 Consolas,'Microsoft YaHei UI',monospace;
+  overflow-wrap:anywhere;white-space:pre-wrap
+}
+.prompt-panel textarea:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.prompt-panel>p{font-size:12px;line-height:1.6;color:var(--ui-meta)}
+@media(max-width:460px){
+  .prompt-panel{padding:16px}
+  .prompt-heading .btn-primary{width:100%}
+  .theme-switch{min-width:84px;padding:0 9px}
+}
+
+/* Light mode: white surfaces and ink typography, no gray panels. */
+html[data-theme="light"]{
+  color-scheme:light;
+  --accent:#1558D6;
+  --accent-strong:#0C46AE;
+  --navy:#071831;
+  --canvas:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface-alt:#E7F1FF;
+  --muted:#2457A1;
+  --subtle:#2457A1;
+  --line:#B9D4FB;
+  --rail:#FFFFFF;
+  --rail-line:#B9D4FB;
+  --paper:#FFFFFF;
+  --ui-bg:#FFFFFF;
+  --ui-fg:#071831;
+  --ui-meta:#21519B;
+  --ui-border:#B9D4FB;
+  --ui-accent:#1558D6;
+}
+html[data-theme="light"],html[data-theme="light"] body {
+  background:#FFFFFF!important;color:#071831!important;
+}
+html[data-theme="light"] :is(.app-layout,.surface,.workspace,.page,.rail,.topbar,.status-footer,
+  .overview-hero,.hero-primary,.hero-side,.status-board,.status-cell,.sheet,
+  .tool-tile,.task-table,.config-item,.import-section,.agent-hero,.help-dialog,
+  .data-grid,.process-no,.module-number,.icon-btn,.icon-btn.subtle,
+  .theme-switch,.prompt-panel,.config-item code,.sheet-header .icon-btn,.toast) {
+  background:#FFFFFF;color:#071831;
+}
+html[data-theme="light"] :is(.rail,.topbar,.status-footer,.overview-hero,.hero-side,
+  .status-board,.sheet,.tool-tile,.task-table,.config-item,.import-section,
+  .agent-hero,.help-dialog,.data-grid,.process-no,.module-number,
+  .icon-btn,.icon-btn.subtle,.theme-switch,.prompt-panel,.config-item code,
+  .prompt-panel textarea) {
+  border-color:#B9D4FB;
+}
+html[data-theme="light"] .rail{border-right:1px solid #B9D4FB}
+html[data-theme="light"] .rail-footer{border-top-color:#B9D4FB}
+html[data-theme="light"] .hero-side{border-left-color:#B9D4FB}
+html[data-theme="light"] .topbar{border-bottom-color:#B9D4FB}
+html[data-theme="light"] .status-footer{border-top-color:#B9D4FB}
+html[data-theme="light"] .status-cell+.status-cell,
+html[data-theme="light"] .data-grid>div+div,
+html[data-theme="light"] .task-row+.task-row{border-color:#B9D4FB}
+html[data-theme="light"] :is(.identity strong,.page-intro h1,.hero-primary h2,
+  .agent-hero h2,.status-main strong,.sheet h2,.section-heading h2,
+  .module-head h2,.task-row strong,.config-item strong,.process-list strong,
+  .import-section strong,.tool-tile h2,.help-dialog h2,
+  .hero-side p,.hero-side strong,.prompt-heading h2){
+  color:#071831;
+}
+html[data-theme="light"] :is(.rail-label,.rail-footer,.rail-footer p,.version,
+  .rail-rail-note,.identity small,.aside-kicker,.hero-side-foot,
+  .preview-indicator,.topbar-crumb,.eyebrow,.section-index,.page-intro p,
+  .status-cell p,.status-top,.tag-outline,.data-grid span,.data-grid small,
+  .sheet-footer,.process-list p,.task-row p,.state-text,.tool-tile p,.tile-top,
+  .import-section p,.config-item p,.tool-footnote,.config-item code,
+  .status-footer,.hero-ruler,.rail-nav .nav-item:not(.is-active),
+  .hero-primary p,.agent-hero p,.help-dialog p,.prompt-panel>p){
+  color:#21519B;
+}
+html[data-theme="light"] :is(.nav-item.is-active,.nav-item:hover){
+  color:#071831;background:#FFFFFF;
+}
+html[data-theme="light"] .nav-item.is-active{box-shadow:inset 0 -1px #B9D4FB}
+html[data-theme="light"] .product-symbol span{background:#FFFFFF}
+html[data-theme="light"] .hero-ruler span::before{background:#FFFFFF;border-color:#1558D6}
+html[data-theme="light"] .hero-ruler:before{background:#B9D4FB}
+html[data-theme="light"] .hero-ruler span:first-child::before{box-shadow:0 0 0 3px #E7F1FF}
+html[data-theme="light"] .hero-side-symbol i{background:transparent}
+html[data-theme="light"] .btn-minor,
+html[data-theme="light"] .btn-outline{
+  background:#FFFFFF;color:#0C46AE;border-color:#B9D4FB
+}
+html[data-theme="light"] :is(.btn-minor:hover,.btn-outline:hover,.icon-btn:hover){
+  background:#E7F1FF;border-color:#1558D6;color:#071831
+}
+html[data-theme="light"] .tag-outline{
+  color:#1558D6!important;border-color:#1558D6
+}
+html[data-theme="light"] .process-no{background:#FFFFFF;color:#1558D6}
+html[data-theme="light"] .prompt-panel textarea{background:#FFFFFF;color:#071831}
+html[data-theme="light"] .toast{background:#071831;color:#FFFFFF}
+html[data-theme="light"] .btn-primary{background:#1558D6;border-color:#1558D6;color:#FFFFFF}
+html[data-theme="light"] .btn-primary:hover{background:#0C46AE}
+html[data-theme="light"] ::selection{background:#B6D5FF;color:#071831}
+html[data-theme="light"]{scrollbar-color:#1558D6 #FFFFFF}
+html[data-theme="light"] ::-webkit-scrollbar,
+html[data-theme="light"] ::-webkit-scrollbar-track{background:#FFFFFF}
+html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#1558D6;border-color:#FFFFFF}
+@media(max-width:768px){
+  html[data-theme="light"] .rail{border-right:0;border-bottom:1px solid #B9D4FB}
+  html[data-theme="light"] .status-cell+.status-cell{border-top-color:#B9D4FB}
+}

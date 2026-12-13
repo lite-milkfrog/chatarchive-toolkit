@@ -1,0 +1,177 @@
+/* ChatArchive — Black / Cobalt art direction. Explicit revision from v8 Stage 3.
+   Black is the canvas. White is the typography. Blue is the only accent.
+   No gray/green/pastel panels, no gradients or glass treatments. */
+:root,
+html[data-theme="black"],
+html[data-theme="light"],
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #347FFF;
+  --accent-strong: #7FB5FF;
+  --navy: #FFFFFF;
+  --canvas: #000000;
+  --surface: #000000;
+  --surface-alt: #061427;
+  --muted: #A3C8FF;
+  --subtle: #81ABEA;
+  --line: #13345F;
+  --rail: #000000;
+  --rail-line: #16385F;
+  --paper: #000000;
+  --shadow: none;
+}
+html,body {background:#000 !important;color:#fff;}
+body {background:#000;font-size:14px}
+.app-layout,.surface,.workspace,.page {background:#000}
+.rail {
+  background:#000;
+  color:#FFFFFF;
+  border-right:1px solid #15345B;
+}
+.rail-label,.rail-footer,.rail-footer p,.version,.rail-rail-note,
+.identity small,.aside-kicker,.hero-side-foot,
+.preview-indicator,.topbar-crumb,.eyebrow,
+.section-index,.page-intro p,.status-cell p,.status-top,
+.status-cell .tag-outline,.status-main .tag-outline,
+.data-grid span,.data-grid small,.sheet-footer,.process-list p,
+.task-row p,.state-text,.tool-tile p,.tile-top,
+.import-section p,.config-item p,.tool-footnote,
+.config-item code,.status-footer,.hero-ruler,
+.rail-nav .nav-item:not(.is-active),
+.hero-primary p,.agent-hero p,.help-dialog p {
+  color:#A3C8FF;
+}
+.rail-nav .nav-item:not(.is-active):hover {color:#FFFFFF}
+.rail-nav .nav-item.is-active {
+  background:transparent;
+  color:#FFFFFF;
+  box-shadow:inset 0 -1px #15345B;
+}
+.rail-nav .nav-item.is-active::before {background:#347FFF}
+.identity strong,.page-intro h1,.hero-primary h2,.agent-hero h2,
+.status-main strong,.sheet h2,.section-heading h2,.module-head h2,
+.task-row strong,.config-item strong,.process-list strong,
+.import-section strong,.tool-tile h2,.help-dialog h2 {color:#FFFFFF}
+.product-symbol span {background:#000;border-color:#347FFF;box-shadow:none}
+.product-symbol span:nth-child(3) {box-shadow:inset 0 -4px #347FFF}
+.topbar,.status-footer {background:#000;border-color:#15345B}
+.topbar .theme-control {display:none}
+.heading-period,.status-top svg,.section-index,.mini-line,
+.eyebrow,.rail-nav svg,.text-button,.btn-quiet,
+.sheet-footer button,.tool-footnote svg,.module-number,
+.icon-btn:hover,.tile-top svg,.import-section svg,
+.status-main .tag-outline {color:#347FFF}
+.mini-line {background:#347FFF}
+.inline-dot {background:#347FFF}
+.tiny-square,.tiny-ring,.footer-dot {border-color:#347FFF}
+button {border-radius:5px}
+.btn-primary {
+  background:#206AF0;
+  border:1px solid #347FFF;
+  color:#FFFFFF;
+  border-radius:5px;
+  box-shadow:none;
+}
+.btn-primary:hover {background:#1258D6;transform:none}
+.btn-quiet,.text-button {color:#8EC0FF}
+.btn-quiet:hover,.text-button:hover {color:#FFFFFF}
+.icon-btn,.icon-btn.subtle {
+  border:1px solid #15345B;
+  background:#000;
+  color:#8EC0FF;
+  border-radius:4px;
+}
+.icon-btn:hover {background:#061427;border-color:#347FFF}
+.theme-control select {background:#000;color:#FFFFFF;border-color:#15345B}
+.overview-hero {
+  border:1px solid #1B497F;
+  border-radius:6px;
+  background:#000;
+  box-shadow:none;
+}
+.hero-primary {background:#000}
+.hero-side {
+  background:#000;
+  color:#FFFFFF;
+  border-left:1px solid #1B497F;
+}
+.hero-side p,.hero-side p strong {color:#FFFFFF}
+.hero-side-symbol i {border-color:#347FFF;background:transparent}
+.hero-ruler::before {background:#15345B}
+.hero-ruler span::before {background:#000;border-color:#347FFF}
+.hero-ruler span:first-child::before {box-shadow:0 0 0 3px #061427}
+.status-board {
+  background:#000;
+  border:1px solid #15345B;
+  border-radius:4px;
+  box-shadow:none;
+}
+.status-cell + .status-cell {border-color:#15345B}
+.status-cell {background:#000}
+.tag-outline {
+  background:transparent;
+  border:1px solid #347FFF;
+  color:#8EC0FF !important;
+  border-radius:3px;
+}
+.sheet,.tool-tile,.task-table,.config-item,
+.import-section,.agent-hero,.help-dialog {
+  background:#000;
+  border:1px solid #15345B;
+  border-radius:5px;
+  box-shadow:none;
+}
+.sheet-header .icon-btn {background:#000}
+.data-grid {
+  background:#000;
+  border-color:#15345B;
+  border-radius:3px;
+}
+.data-grid > div + div {border-color:#15345B}
+.process-no,.module-number {
+  color:#347FFF;
+  background:#000;
+  border:1px solid #15345B;
+  border-radius:3px;
+}
+.task-row + .task-row {border-color:#15345B}
+.btn-minor,.btn-outline {
+  background:#000;
+  color:#8EC0FF;
+  border-color:#1B497F;
+  border-radius:4px;
+}
+.btn-minor:hover,.btn-outline:hover {background:#061427;color:#FFFFFF;border-color:#347FFF}
+.import-section {border:1px dashed #347FFF}
+.agent-mini-diagram span {border-color:#347FFF;color:#8EC0FF;border-radius:3px}
+.config-item code {background:#000;border-color:#15345B;color:#A3C8FF;border-radius:3px}
+.help-dialog::backdrop {background:rgba(0,15,40,.85)}
+.toast {
+  color:#FFFFFF;
+  background:#062653;
+  border:1px solid #347FFF;
+  border-radius:4px;
+  box-shadow:none;
+}
+.nav-item:focus-visible,button:focus-visible,select:focus-visible {
+  outline:2px solid #7FB5FF;
+  outline-offset:3px;
+}
+@media(max-width:768px) {
+  .rail {background:#000;border-right:0;border-bottom:1px solid #15345B}
+  .rail-nav .nav-item.is-active {background:#000}
+  .rail-nav .nav-item.is-active:before {background:#347FFF}
+  .hero-side {display:none}
+  .status-cell + .status-cell {border-top:1px solid #15345B}
+}
+
+/* Browser-native surfaces: black background, blue selection, no neutral gray. */
+::selection {background:#174EB3;color:#FFFFFF}
+html {scrollbar-color:#2455A1 #000000;scrollbar-width:thin}
+::-webkit-scrollbar {width:9px;height:9px;background:#000000}
+::-webkit-scrollbar-track {background:#000000}
+::-webkit-scrollbar-thumb {background:#2455A1;border:2px solid #000000;border-radius:4px}
+::-webkit-scrollbar-thumb:hover {background:#347FFF}
+.btn-minor,.btn-outline {min-height:44px}
+.icon-btn {min-width:44px;min-height:44px}
+.toast {max-width:min(440px,calc(100vw - 32px))}

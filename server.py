@@ -15,9 +15,14 @@ from threading import RLock
 from mcp.server.fastmcp import FastMCP, Image
 
 ROOT = pathlib.Path(os.environ.get("CHATARCHIVE_HOME") or pathlib.Path(__file__).resolve().parent).resolve()
-QQ = pathlib.Path(os.environ.get("CHATARCHIVE_QQ_ARCHIVE") or ROOT / "exports/QQ/QCE-2026-10-25").resolve()
+_QQ_BASE = ROOT / "exports" / "QQ"
+_QQ_DEFAULT = _QQ_BASE / "QCE-2026-10-25"
+if not (_QQ_DEFAULT / "friends.json").is_file():
+    _QQ_DEFAULT = _QQ_BASE / "current"
+QQ = pathlib.Path(os.environ.get("CHATARCHIVE_QQ_ARCHIVE") or _QQ_DEFAULT).resolve()
 WX = ROOT / "exports/WeChat"
 MEDIA_ROOTS = [
+    QQ / "resources",
     QQ / "native/pilot-large/resources",
     QQ / "native-export-pilot",
     WX / "media-samples",
@@ -29,14 +34,23 @@ mcp = FastMCP("ChatArchive", host="127.0.0.1", port=MCP_PORT,
               stateless_http=True)
 
 def _load(p: pathlib.Path):
-    return json.loads(p.read_text(encoding="utf-8"))
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+def _index(p: pathlib.Path):
+    # Missing data on a new installation is not a successful read.
+    if not p.is_file():
+        return []
+    rows = _load(p)
+    if not isinstance(rows, list):
+        raise ValueError("Invalid archive index")
+    return rows
 
 def _bound(n: int, high: int) -> int:
     return min(max(int(n), 0), high)
 
 def _catalog(platform: str):
     if platform == "wechat":
-        entries = _load(WX / "export_index.json")
+        entries = _index(WX / "export_index.json")
         return [{"id": x["session_id"], "name": x.get("display_name") or x["session_id"],
                  "category": x.get("category","other"), "has_archive": bool(x.get("ok")),
                  "folder": x.get("relative_dir","")} for x in entries]
@@ -45,7 +59,7 @@ def _catalog(platform: str):
         for kind, filename, ident, display in (
             ("contacts","friends.json","uid",("remark","nick","uin")),
             ("groups","groups.json","groupCode",("groupName","remark"))):
-            for x in _load(QQ / filename):
+            for x in _index(QQ / filename):
                 uid = str(x.get(ident) or "")
                 if not uid: continue
                 name = next((str(x[k]) for k in display if x.get(k)), uid)
@@ -63,7 +77,7 @@ def _archived_messages(platform: str, row: dict):
     if platform == "wechat":
         folder=(WX/row["folder"]).resolve()
         if not folder.is_relative_to(WX.resolve()): raise ValueError("invalid archive path")
-        files=list(folder.glob("*.json")) if folder.is_dir() else []
+        files=[p for p in sorted(folder.glob("*.json")) if p.is_file() and p.resolve().is_relative_to(folder)] if folder.is_dir() else []
         if not files: return [], False
         data=_load(files[0])
         return data.get("messages",[]) if isinstance(data,dict) else data, True
@@ -73,7 +87,7 @@ def _archived_messages(platform: str, row: dict):
     full=folder/(suffix+".jsonl")
     partial=folder/(suffix+".partial.jsonl")
     p=full if full.is_file() else partial
-    if not p.is_file(): return [], False
+    if not p.is_file() or not p.resolve().is_relative_to(QQ): return [], False
     messages=[]
     with p.open(encoding="utf-8") as f:
         for line in f:
@@ -172,7 +186,8 @@ def archive_status() -> dict:
                           "archived_sessions":sum(bool(x["has_archive"]) for x in rows),
                           "by_category":{k:sum(x["category"]==k for x in rows)
                               for k in sorted({x["category"] for x in rows})}}
-    result["notes"]="Archive coverage is not the same as complete historical coverage; media may be missing."
+    result["index_available"]={"qq_contacts":(QQ/"friends.json").is_file(),"qq_groups":(QQ/"groups.json").is_file(),"wechat":(WX/"export_index.json").is_file()}
+    result["notes"]="Archive coverage is not the same as complete historical coverage; missing indexes are explicitly marked; media may be missing."
     return result
 
 @mcp.tool()
@@ -237,9 +252,12 @@ def _media_index():
             if not p.is_file() or p.is_symlink():continue
             if p.suffix.lower() not in (".png",".jpg",".jpeg",".gif",".webp",".bmp",".mp4",".wav",".mp3",".ogg",".silk",".webm",".pdf"):
                 continue
-            rel=p.relative_to(ROOT).as_posix()
+            resolved=p.resolve()
+            if not resolved.is_relative_to(root.resolve()):continue
+            rel=("qq" if root.is_relative_to(QQ) else "wechat")+"/"+p.relative_to(root).as_posix()
+            rel=root.name+"/"+rel
             key=hashlib.sha256(rel.encode("utf-8")).hexdigest()[:20]
-            found[key]={"path":p,"kind":"qq" if str(p).startswith(str(QQ)) else "wechat"}
+            found[key]={"path":resolved,"kind":"qq" if root.is_relative_to(QQ) else "wechat"}
     return found
 
 @mcp.tool()
@@ -416,7 +434,7 @@ def _resolve_recent(platform,chat):
     else:
         rows=_catalog("qq")
         aliases={}
-        for x in _load(QQ/"friends.json"):
+        for x in _index(QQ/"friends.json"):
             aliases[str(x.get("uid",""))]=[str(x.get(k) or "") for k in ("uin","nick","remark")]
         for row in rows:row["aliases"]=aliases.get(row["id"],[])
     def keys(r):return [str(r["id"]).casefold(),str(r["name"]).casefold()]+[x.casefold() for x in r.get("aliases",[])]
@@ -466,4 +484,8 @@ def _read_recent_impl(platform,chat,days,page,limit):
 
 
 if __name__=="__main__":
-    mcp.run(transport="streamable-http")
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--stdio",action="store_true")
+    args=parser.parse_args()
+    mcp.run(transport="stdio" if args.stdio else "streamable-http")
